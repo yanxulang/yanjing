@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  验:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+        with:
+          repository: YanXuLang/yanxu
+          path: .yanxu
+          ref: e06b65ac625acce6b074c5d92b50d20dd5b7fb80 # yanxu 1.1.5：含「任意」类型检查修复
+
+      - name: 构建言序 1.1.5
+        run: cargo build --manifest-path .yanxu/Cargo.toml --locked --bin yanxu
+
+      - name: 检查格式 2 工程并跑测
+        run: |
+          yanxu="$GITHUB_WORKSPACE/.yanxu/target/debug/yanxu"
+          "$yanxu" 包 .
+          for file in 主.yx 源/*.yx 测/*.yx; do "$yanxu" 查 "$file"; done
+          "$yanxu" 测/跑测.yx
+          "$yanxu" 字节 测/跑测.yx
+          "$yanxu" 行 . -- 例/初见.yx
+          "$yanxu" 编 . -o "$RUNNER_TEMP/言镜.yxb" --release
+          "$yanxu" 行 "$RUNNER_TEMP/言镜.yxb" -- 例/初见.yx
+
+      - name: 对照宿主
+        run: 脚本/对照.sh "$GITHUB_WORKSPACE/.yanxu/target/debug/yanxu"
