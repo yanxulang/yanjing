@@ -18,9 +18,9 @@ jobs:
         with:
           repository: YanXuLang/yanxu
           path: .yanxu
-          ref: e06b65ac625acce6b074c5d92b50d20dd5b7fb80 # yanxu 1.1.5：含「任意」类型检查修复
+          ref: v2.0.0
 
-      - name: 构建言序 1.1.5
+      - name: 构建言序 2.0.0
         run: cargo build --manifest-path .yanxu/Cargo.toml --locked --bin yanxu
 
       - name: 检查格式 2 工程并跑测

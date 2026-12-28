@@ -8,6 +8,8 @@
 
 set -eu
 
+export YANXU_MAX_STEPS="${YANXU_MAX_STEPS:-10000000}"
+
 host=${1:-yanxu}
 root=$(dirname "$0")/..
 
